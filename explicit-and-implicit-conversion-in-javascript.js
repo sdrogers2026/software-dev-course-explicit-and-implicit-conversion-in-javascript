@@ -22,11 +22,47 @@ Use console.log() to clearly show the before-and-after type conversions.
 let result = "5" - 2;
 console.log("The result is: " + result);
 
-let isValid = Boolean("false");
+let isValid = "false" === "true";
+
 if (isValid) {
     console.log("This is valid!");
+} else {
+    console.log("This is invalid!");
 }
 
+
 let age = "25";
-let totalAge = age + 5;
+let totalAge = Number(age) + 5;
 console.log("Total Age: " + totalAge);
+
+
+// Implicit conversion: JavaScript automatically converts the number to a string.
+let numberValue = 5;
+let stringValue = "10";
+
+console.log("Before implicit conversion:", numberValue, typeof numberValue);
+console.log("Before implicit conversion:", stringValue, typeof stringValue);
+
+let implicitResult = numberValue + stringValue;
+
+console.log("After implicit conversion:", implicitResult, typeof implicitResult);
+
+
+// Explicit conversion: Number() intentionally converts the string into a number.
+let numberText = "42";
+
+console.log("Before explicit conversion:", numberText, typeof numberText);
+
+let explicitResult = Number(numberText);
+
+console.log("After explicit conversion:", explicitResult, typeof explicitResult);
+
+
+// Edge case: A string that cannot be converted into a number becomes NaN.
+let invalidNumber = "hello";
+
+console.log("Before edge-case conversion:", invalidNumber, typeof invalidNumber);
+
+let nanResult = Number(invalidNumber);
+
+console.log("After edge-case conversion:", nanResult, typeof nanResult);
